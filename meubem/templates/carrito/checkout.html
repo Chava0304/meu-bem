@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Finalizar compra · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Finalizar compra</h1>
+  <form method="post" class="checkout">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="checkout-main">
+      <fieldset>
+        <legend>1. Tus datos</legend>
+        <div class="row">
+          <label>Nombre completo<input name="nombre" value="{{ form.get('nombre', '') }}" required></label>
+          <label>Correo electrónico<input type="email" name="email" value="{{ form.get('email', '') }}" required></label>
+          <label>Teléfono / WhatsApp<input name="telefono" value="{{ form.get('telefono', '') }}" required></label>
+        </div>
+        {% if not current_user.is_authenticated %}<p class="muted small">¿Ya tienes cuenta? <a href="{{ url_for('cuenta.login', next=request.path) }}">Inicia sesión</a> para guardar tu historial.</p>{% endif %}
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Entrega</legend>
+        <div class="zones">
+          {% for key, z in shipping_zones.items() %}
+          <label class="zone">
+            <input type="radio" name="zona" value="{{ key }}" {% if key == zona %}checked{% endif %} data-needs-address="{{ 1 if z.needs_address else 0 }}">
+            <span><strong>{{ z.label }}</strong><small>{{ z.days }}</small></span>
+          </label>
+          {% endfor %}
+        </div>
+        <div id="address-fields" class="row">
+          <label class="wide">Dirección (calle, número, colonia)<input name="direccion" value="{{ form.get('direccion', '') }}"></label>
+          <label>Ciudad / Estado<input name="ciudad" value="{{ form.get('ciudad', '') }}"></label>
+          <label>Código postal<input name="cp" value="{{ form.get('cp', '') }}"></label>
+        </div>
+        <p class="note">❄️ Enviamos en empaque con aislante térmico. Para envíos internacionales, el importe no incluye impuestos de importación del país destino.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Regalo</legend>
+        <label class="check"><input type="checkbox" name="envoltura" value="1" id="envoltura" {% if form.get('envoltura') %}checked{% endif %}> Envoltura de regalo (+{{ gift_price }})</label>
+        <label>Mensaje para la tarjeta (opcional)<textarea name="mensaje_regalo" maxlength="300" rows="3" placeholder="Ej. Un pedacito de mi viaje para ti. ¡Meu bem!">{{ form.get('mensaje_regalo', '') }}</textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Pago</legend>
+        {% for key, label in metodos.items() %}
+          <label class="check"><input type="radio" name="pago" value="{{ key }}" {% if form.get('pago', 'tarjeta') == key %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+        <p class="note">Esta versión no cobra: el pedido se registra como «Pendiente de pago». Más adelante se puede conectar Mercado Pago, Stripe o PayPal.</p>
+      </fieldset>
+
+      <fieldset>
+        {% if s.has_alcohol %}
+        <label class="check"><input type="checkbox" name="mayor_edad" value="1" {% if form.get('mayor_edad') %}checked{% endif %}> Confirmo que soy mayor de 18 años (el pedido contiene chocolates con licor).</label>
+        {% endif %}
+        <label class="check"><input type="checkbox" name="privacidad" value="1" {% if form.get('privacidad') %}checked{% endif %}> Acepto el aviso de privacidad y el uso de mis datos para procesar el pedido.</label>
+      </fieldset>
+    </div>
+
+    <aside class="summary">
+      <h3>Tu pedido</h3>
+      <ul class="mini-list">
+        {% for it in s["items"] %}<li><span>{{ it.qty }} × {{ it.product.name }}</span><span>{{ it.subtotal|money }}</span></li>{% endfor %}
+      </ul>
+      <dl>
+        <dt>Subtotal</dt><dd>{{ s.subtotal|money }}</dd>
+        {% if s.coupon %}<dt>Cupón {{ s.coupon.code }}</dt><dd>−{{ s.discount|money }}</dd>{% endif %}
+        <dt>Envío</dt><dd id="js-shipping">—</dd>
+        <dt>Envoltura</dt><dd id="js-gift">—</dd>
+        <dt class="total">Total</dt><dd class="total" id="js-total">{{ s.total|money }}</dd>
+      </dl>
+      <button class="btn btn-primary btn-block">Confirmar pedido</button>
+      <a class="muted small center" href="{{ url_for('carrito.ver') }}">← Volver al carrito</a>
+    </aside>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script id="precios" type="application/json">{{ precios_js|tojson }}</script>
+<script src="{{ url_for('static', filename='js/checkout.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Iniciar sesión · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section auth">
+  <form method="post" class="auth-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h1>Iniciar sesión</h1>
+    <label>Correo electrónico<input type="email" name="email" required autofocus></label>
+    <label>Contraseña<input type="password" name="password" required></label>
+    <label class="check"><input type="checkbox" name="recordar" value="1"> Recordarme</label>
+    <button class="btn btn-primary btn-block">Entrar</button>
+    <p class="muted small center">¿No tienes cuenta? <a href="{{ url_for('cuenta.registro') }}">Regístrate</a></p>
+  </form>
+</section>
+{% endblock %}

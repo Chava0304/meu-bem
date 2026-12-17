@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+        _..._
+      .'   .::::.        Meu Bem · Chocolates rellenos
+     :    ::::::::       Hecho con café, chocolate y código
+     :    ::::::::       por  R I A T A S H I
+     `.    '::::'
+       `-.::''           ¿Leyendo el código fuente? Abre la consola (F12) 🌙
+-->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Riatashi">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b2418">
+  <title>{% block title %}Meu Bem · Chocolates rellenos{% endblock %}</title>
+  <meta name="description" content="Meu Bem: chocolates rellenos de café con Kahlúa y Amaretto, hechos en Tolcayuca, Hidalgo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/luna.svg') }}">
+</head>
+<body>
+  {% if config.DEMO_MODE %}
+  <div class="demo-bar">Sitio de demostración · Los precios son de ejemplo y no se realiza ningún cobro.</div>
+  {% endif %}
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-text">🌙 Hecho a mano en Tolcayuca, Hidalgo · Envíos a México, Brasil, Portugal y Japón</span>
+      <form action="{{ url_for('tienda.cambiar_moneda') }}" method="post" class="currency-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="currency">Moneda</label>
+        <select id="currency" name="currency" onchange="this.form.submit()">
+          {% for code, c in currencies.items() %}
+            <option value="{{ code }}" {% if code == current_currency %}selected{% endif %}>{{ code }} · {{ c.label }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('tienda.inicio') }}">
+        <img src="{{ url_for('static', filename='img/luna.svg') }}" alt="" width="40" height="40">
+        <span><strong>Meu Bem</strong><small>Chocolatería</small></span>
+      </a>
+      <div class="nav-wrap" id="nav-wrap">
+      <nav class="nav">
+        <a href="{{ url_for('tienda.inicio') }}">Inicio</a>
+        <a href="{{ url_for('tienda.catalogo') }}">Tienda</a>
+        <a href="{{ url_for('paginas.mayoristas') }}">Mayoristas</a>
+        <a href="{{ url_for('paginas.envios') }}">Envíos</a>
+        <a href="{{ url_for('paginas.nosotros') }}">Nosotros</a>
+        <a href="{{ url_for('carrito.rastrear') }}">Rastrear</a>
+      </nav>
+      <div class="header-actions">
+        <form action="{{ url_for('tienda.catalogo') }}" class="search">
+          <input type="search" name="q" placeholder="Buscar chocolates…" aria-label="Buscar">
+        </form>
+        {% if current_user.is_authenticated %}
+          {% if current_user.is_admin %}<a class="btn btn-ghost" href="{{ url_for('admin.dashboard') }}">Panel</a>{% endif %}
+          <a class="btn btn-ghost" href="{{ url_for('cuenta.mis_pedidos') }}">Mis pedidos</a>
+          <form action="{{ url_for('cuenta.logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost">Salir</button>
+          </form>
+        {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('cuenta.login') }}">Iniciar sesión</a>
+        {% endif %}
+      </div>
+      </div>
+      <a class="cart-link" href="{{ url_for('carrito.ver') }}">🛒 <span class="cart-label">Carrito</span> <span class="badge">{{ cart_count }}</span></a>
+      <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-wrap"
+        onclick="const o=document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',o)">☰</button>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flashes">
+          {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Meu Bem</h4>
+        <p>“Mi bien, mi querido”: chocolates rellenos para regalar y recordar cada viaje.</p>
+        <p class="muted">Emiliano Carranza #4, Col. Independencia, Tolcayuca, Hidalgo, México.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="{{ url_for('tienda.catalogo') }}">Todos los productos</a>
+        {% for key, label in editions.items() %}<a href="{{ url_for('tienda.catalogo', edicion=key) }}">{{ label }}</a>{% endfor %}
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="{{ url_for('paginas.envios') }}">Envíos y conservación</a>
+        <a href="{{ url_for('carrito.rastrear') }}">Rastrear pedido</a>
+        <a href="{{ url_for('paginas.mayoristas') }}">Ventas a mayoristas</a>
+        <a href="{{ url_for('paginas.nosotros') }}">Nosotros</a>
+      </div>
+      <div>
+        <h4>Aviso</h4>
+        <p class="muted">Algunos productos contienen licor. Venta exclusiva a mayores de 18 años.
+          Precios en {{ current_currency }} calculados con tipos de cambio de referencia.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span id="firma" class="firma">©</span> 2026 Meu Bem. Proyecto de Plan de Exportación · UPMH.</div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/huevos.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

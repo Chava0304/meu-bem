@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Envíos y conservación · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <h1>Envíos y conservación</h1>
+
+  <h2>Zonas y tiempos de entrega</h2>
+  <table class="table">
+    <thead><tr><th>Destino</th><th>Costo</th><th>Tiempo estimado</th></tr></thead>
+    <tbody>
+    {% for key, z in shipping_zones.items() %}
+      <tr><td>{{ z.label }}</td>
+        <td>{% if z.cost == 0 %}Gratis{% else %}{{ z.cost|money }}{% if z.free_over %} · gratis desde {{ z.free_over|money }}{% endif %}{% endif %}</td>
+        <td>{{ z.days }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>¿Cómo cuidamos tu chocolate en el camino?</h2>
+  <ul class="checks">
+    <li>Cada caja va protegida contra golpes, humedad y contaminación.</li>
+    <li>En temporada de calor y en envíos internacionales usamos aislante térmico y geles refrigerantes.</li>
+    <li>Los envíos internacionales salen vía aérea desde el AIFA para reducir el tiempo en tránsito.</li>
+  </ul>
+
+  <h2>Conservación en casa</h2>
+  <p>Guarda tus chocolates en un lugar fresco y seco, entre 15 °C y 18 °C, lejos del sol directo.
+    No los refrigeres: la humedad puede opacar la cobertura. Disfrútalos a temperatura ambiente.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Los chocolates contienen alcohol?</summary><p>Sí, los rellenos de café con Kahlúa y de Amaretto contienen licor. Solo vendemos a mayores de 18 años.</p></details>
+  <details><summary>¿Qué alérgenos contienen?</summary><p>Contienen leche y soya, y pueden contener trazas de almendra y otros frutos secos. Consulta la ficha técnica de cada producto.</p></details>
+  <details><summary>¿Son Kosher?</summary><p>Usamos mayoritariamente ingredientes con sello Kosher, pero el producto terminado no cuenta aún con certificación Kosher.</p></details>
+  <details><summary>¿Quién paga los impuestos de importación?</summary><p>En envíos a Brasil, Portugal y Japón, los impuestos y cargos aduanales del país destino corren por cuenta de quien recibe, salvo acuerdo distinto para mayoristas.</p></details>
+  <details><summary>¿Puedo enviar un regalo con mensaje?</summary><p>Sí. En el checkout puedes añadir envoltura de regalo y una tarjeta con tu mensaje.</p></details>
+</section>
+{% endblock %}

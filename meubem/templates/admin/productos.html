@@ -1,0 +1,26 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<div class="section-head"><h1>Productos e inventario</h1><a class="btn btn-primary" href="{{ url_for('admin.producto') }}">+ Nuevo producto</a></div>
+<table class="table">
+  <thead><tr><th>Producto</th><th>Edición</th><th>Precio (MXN)</th><th>Existencias</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for p in productos %}
+    <tr>
+      <td><strong>{{ p.name }}</strong><div class="muted small">/producto/{{ p.slug }}</div></td>
+      <td>{{ p.edition_label }}</td>
+      <td>{{ p.price|mxn }}</td>
+      <td>
+        <form action="{{ url_for('admin.ajustar_stock', product_id=p.id) }}" method="post" class="qty-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="number" name="stock" value="{{ p.stock }}" min="0">
+          <button class="btn btn-outline btn-sm">Guardar</button>
+          {% if p.stock <= config.LOW_STOCK_THRESHOLD %}<span class="pill pill-warn">Bajo</span>{% endif %}
+        </form>
+      </td>
+      <td>{% if p.active %}<span class="pill pill-ok">Visible</span>{% else %}<span class="pill">Oculto</span>{% endif %}{% if p.featured %} <span class="pill">Destacado</span>{% endif %}</td>
+      <td><a href="{{ url_for('admin.producto', product_id=p.id) }}">Editar</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

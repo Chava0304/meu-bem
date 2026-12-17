@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Rastrear pedido · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <h1>Rastrear pedido</h1>
+  <form method="post" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="folio" placeholder="Folio (ej. MB-261116-A1B2C3)" required>
+    <input type="email" name="email" placeholder="Correo con el que compraste" required>
+    <button class="btn btn-primary">Buscar</button>
+  </form>
+  {% if o %}{% include "partials/detalle_pedido.html" %}{% endif %}
+</section>
+{% endblock %}

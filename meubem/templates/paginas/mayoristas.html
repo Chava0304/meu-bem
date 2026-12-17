@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mayoristas y distribuidores · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <div class="grid grid-2 split">
+    <div>
+      <p class="eyebrow">Ventas B2B · Exportación</p>
+      <h1>Lleva Meu Bem a tu tienda</h1>
+      <p class="lead">Trabajamos con tiendas duty free, tiendas de recuerdos, cafeterías, hoteles y distribuidores
+        en México, Brasil, Portugal y Japón.</p>
+      <ul class="checks">
+        <li>Precios de mayoreo y volúmenes escalonados</li>
+        <li>Ediciones personalizadas con atractivos turísticos de tu destino</li>
+        <li>Etiquetado en el idioma y conforme a la normativa del país (ANVISA, UE 1169/2011, CAA)</li>
+        <li>Documentación de exportación: factura comercial, lista de empaque, certificado de origen</li>
+        <li>Muestras y catálogo de sabores para tu evaluación</li>
+      </ul>
+    </div>
+    <form method="post" class="panel-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Solicita información</h3>
+      <div class="row">
+        <label>Nombre*<input name="nombre" value="{{ form.get('nombre', '') }}" required></label>
+        <label>Empresa*<input name="empresa" value="{{ form.get('empresa', '') }}" required></label>
+        <label>Correo*<input type="email" name="email" value="{{ form.get('email', '') }}" required></label>
+        <label>Teléfono / WhatsApp<input name="telefono" value="{{ form.get('telefono', '') }}"></label>
+        <label>País*<input name="pais" value="{{ form.get('pais', '') }}" required></label>
+        <label>Tipo de negocio
+          <select name="tipo">{% for t in tipos %}<option {% if form.get('tipo') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+        </label>
+        <label>Volumen estimado mensual
+          <select name="volumen">
+            {% for v in ['Menos de 100 cajas', '100 a 500 cajas', '500 a 1,000 cajas', 'Más de 1,000 cajas'] %}<option {% if form.get('volumen') == v %}selected{% endif %}>{{ v }}</option>{% endfor %}
+          </select>
+        </label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" rows="4">{{ form.get('mensaje', '') }}</textarea></label>
+      <button class="btn btn-primary btn-block">Enviar solicitud</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

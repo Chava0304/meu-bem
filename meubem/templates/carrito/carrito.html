@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% from "partials/arte.html" import caja %}
+{% block title %}Carrito · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Tu carrito</h1>
+  {% if not s["items"] %}
+    <div class="empty">Tu carrito está vacío. <a href="{{ url_for('tienda.catalogo') }}">Ir a la tienda →</a></div>
+  {% else %}
+  <div class="cart-layout">
+    <table class="cart-table">
+      <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr></thead>
+      <tbody>
+      {% for it in s["items"] %}{% set p = it.product %}
+        <tr>
+          <td class="cart-prod">
+            <a href="{{ url_for('tienda.producto', slug=p.slug) }}">{{ caja(p.edition, "xs") }}</a>
+            <div><a href="{{ url_for('tienda.producto', slug=p.slug) }}"><strong>{{ p.name }}</strong></a>
+              <div class="muted small">{{ p.pieces }} pzs · {{ p.net_weight_g }} g{% if p.contains_alcohol %} · con licor{% endif %}</div></div>
+          </td>
+          <td>{{ p.price|money }}</td>
+          <td>
+            <form action="{{ url_for('carrito.actualizar', product_id=p.id) }}" method="post" class="qty-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="number" name="cantidad" value="{{ it.qty }}" min="0" max="{{ [p.stock, 50]|min }}" onchange="this.form.submit()">
+            </form>
+          </td>
+          <td><strong>{{ it.subtotal|money }}</strong></td>
+          <td>
+            <form action="{{ url_for('carrito.eliminar', product_id=p.id) }}" method="post">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link-btn" title="Eliminar">✕</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <aside class="summary">
+      <h3>Resumen</h3>
+      <form method="get" class="field">
+        <label for="zona">Estimar envío a</label>
+        <select id="zona" name="zona" onchange="this.form.submit()">
+          {% for key, z in shipping_zones.items() %}<option value="{{ key }}" {% if key == zona %}selected{% endif %}>{{ z.label }}</option>{% endfor %}
+        </select>
+        <small class="muted">{{ shipping_zones[zona].days }}{% if shipping_zones[zona].free_over %} · gratis desde {{ shipping_zones[zona].free_over|money }}{% endif %}</small>
+      </form>
+      <dl>
+        <dt>Subtotal</dt><dd>{{ s.subtotal|money }}</dd>
+        {% if s.coupon %}<dt>Cupón {{ s.coupon.code }} (−{{ s.coupon.percent }}%)</dt><dd>−{{ s.discount|money }}</dd>{% endif %}
+        <dt>Envío</dt><dd>{% if s.shipping == 0 %}Gratis{% else %}{{ s.shipping|money }}{% endif %}</dd>
+        <dt class="total">Total</dt><dd class="total">{{ s.total|money }}</dd>
+      </dl>
+      <form action="{{ url_for('carrito.cupon') }}" method="post" class="coupon">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if s.coupon %}
+          <button class="link-btn" name="quitar" value="1">Quitar cupón {{ s.coupon.code }}</button>
+        {% else %}
+          <input name="codigo" placeholder="Código de descuento">
+          <button class="btn btn-outline btn-sm">Aplicar</button>
+        {% endif %}
+      </form>
+      <a class="btn btn-primary btn-block" href="{{ url_for('carrito.checkout', zona=zona) }}">Continuar con la compra</a>
+      <a class="muted small center" href="{{ url_for('tienda.catalogo') }}">← Seguir comprando</a>
+    </aside>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

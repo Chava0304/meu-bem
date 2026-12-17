@@ -1,0 +1,19 @@
+{% set lista = pedidos if pedidos is defined else recientes %}
+{% if lista %}
+<table class="table">
+  <thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Destino</th><th>Pago</th><th>Total (MXN)</th><th>Estado</th></tr></thead>
+  <tbody>
+  {% for o in lista %}
+    <tr>
+      <td><a href="{{ url_for('admin.pedido', order_id=o.id) }}"><strong>{{ o.folio }}</strong></a></td>
+      <td>{{ o.created_at|fecha }}</td>
+      <td>{{ o.customer_name }}<div class="muted small">{{ o.email }}</div></td>
+      <td>{{ o.country }}</td>
+      <td>{{ o.payment_method }}</td>
+      <td>{{ o.total|mxn }}</td>
+      <td><span class="status status-{{ order_statuses.index(o.status) }}">{{ o.status }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">No hay pedidos.</p>{% endif %}

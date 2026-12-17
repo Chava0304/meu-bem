@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<p class="breadcrumb"><a href="{{ url_for('admin.pedidos') }}">Pedidos</a> / {{ o.folio }}</p>
+<div class="grid grid-2-1">
+  <div>
+    {% include "partials/detalle_pedido.html" %}
+    <p class="muted small">Montos mostrados en {{ o.currency }} (tipo de cambio {{ o.exchange_rate }}). Total en MXN: <strong>{{ o.total|mxn }}</strong>.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h3>Cliente</h3>
+      <p><strong>{{ o.customer_name }}</strong><br>{{ o.email }}<br>{{ o.phone }}</p>
+      {% if o.address %}<p>{{ o.address }}<br>{{ o.city }} · CP {{ o.postal_code }}<br>{{ o.country }}</p>{% else %}<p>Recoge en tienda (Tolcayuca)</p>{% endif %}
+      <p class="muted small">Pago: {{ o.payment_method }}{% if o.user %} · Cliente registrado{% endif %}</p>
+    </div>
+    <form method="post" class="panel">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Actualizar pedido</h3>
+      <label>Estado
+        <select name="estado">{% for st in order_statuses %}<option {% if st == o.status %}selected{% endif %}>{{ st }}</option>{% endfor %}</select>
+      </label>
+      <label>Notas internas (guía de envío, etc.)<textarea name="notas" rows="4">{{ o.admin_notes or '' }}</textarea></label>
+      <button class="btn btn-primary btn-block">Guardar</button>
+      <p class="muted small">Al cancelar, las existencias se devuelven al inventario.</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

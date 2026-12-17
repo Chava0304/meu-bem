@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}🌙 Riatashi · Meu Bem{% endblock %}
+{% block content %}
+<section class="secret" id="pagina-secreta">
+  <div class="container narrow center">
+    <img class="secret-moon" src="{{ url_for('static', filename='img/luna.svg') }}" alt="" width="120" height="120">
+    <p class="eyebrow">Encontraste la puerta secreta</p>
+    <h1>Hecho por Riatashi</h1>
+    <p class="lead">Esta tienda fue diseñada y programada por <strong>Riatashi</strong>, con mucho café, algo de
+      chocolate y unas cuantas desveladas. Si llegaste hasta aquí, eres de los curiosos. Meu bem, gracias por pasar. 🌙</p>
+
+    <div class="egg-card">
+      <h2>Huevos de pascua: <span id="contador-huevos">0</span> / 7</h2>
+      <ul class="egg-list">
+        <li data-huevo="pagina"><strong>La puerta secreta</strong><span>Llegar a esta página.</span></li>
+        <li data-huevo="buscador"><strong>El buscador sabe</strong><span>Busca un nombre muy especial en la tienda.</span></li>
+        <li data-huevo="palabra"><strong>El nombre mágico</strong><span>Escríbelo en el teclado, sin usar ningún campo de texto.</span></li>
+        <li data-huevo="firma"><strong>La firma</strong><span>El pie de página guarda un secreto: insiste cinco veces.</span></li>
+        <li data-huevo="konami"><strong>Lluvia de chocolate</strong><span>↑ ↑ ↓ ↓ ← → ← → B A</span></li>
+        <li data-huevo="consola"><strong>Modo desarrollador</strong><span>Abre la consola del navegador (F12) y lee con atención.</span></li>
+        <li data-huevo="cupon"><strong>El cupón del creador</strong><span>Hay un código de descuento con el nombre de alguien…</span></li>
+      </ul>
+      <p id="todos-los-huevos" class="egg-win" hidden>🏆 ¡Los encontraste todos! Eres oficialmente parte del club de la luna.</p>
+      <p class="muted small">Tus logros se guardan solo en este navegador.</p>
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('tienda.inicio') }}">Volver a la tienda</a>
+  </div>
+</section>
+{% endblock %}

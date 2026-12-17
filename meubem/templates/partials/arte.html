@@ -1,0 +1,76 @@
+{# Ilustración de la caja según la edición (placeholder hasta tener fotos reales).
+   Para usar fotos: guarda la imagen en static/img/productos/<slug>.jpg y reemplaza este macro. #}
+{% macro caja(edition, size="md") %}
+{% set pal = {
+  "brasil":   ["#0f7a4a", "#f2c230", "#0b5c37"],
+  "japon":    ["#f7efe9", "#c8323b", "#e9a8b5"],
+  "portugal": ["#1d4f91", "#ffffff", "#6e9bd6"],
+  "hidalgo":  ["#8a1e5b", "#f3b23f", "#c2427f"],
+  "clasica":  ["#3b2418", "#e3c27e", "#6b4128"],
+}[edition] if edition in ["brasil","japon","portugal","hidalgo","clasica"] else ["#3b2418", "#e3c27e", "#6b4128"] %}
+<svg class="caja caja-{{ size }}" viewBox="0 0 300 220" role="img" aria-label="Caja Meu Bem {{ edition }}">
+  <rect x="0" y="0" width="300" height="220" fill="{{ pal[0] }}"/>
+  {% if edition == "brasil" %}
+    <circle cx="230" cy="60" r="32" fill="{{ pal[1] }}"/>
+    <path d="M0 220 L0 170 Q60 120 110 165 Q150 70 200 160 Q250 140 300 170 L300 220Z" fill="{{ pal[2] }}"/>
+    <path d="M40 220 L44 120" stroke="#3a2a12" stroke-width="5"/>
+    <g fill="#1aa565"><ellipse cx="25" cy="118" rx="26" ry="8" transform="rotate(-20 25 118)"/><ellipse cx="64" cy="118" rx="26" ry="8" transform="rotate(20 64 118)"/><ellipse cx="44" cy="108" rx="8" ry="24"/></g>
+  {% elif edition == "japon" %}
+    <circle cx="220" cy="70" r="34" fill="{{ pal[1] }}"/>
+    <path d="M60 200 L150 70 L240 200Z" fill="#5b6f8e"/>
+    <path d="M128 102 L150 70 L172 102 L160 96 L150 106 L140 96Z" fill="#fff"/>
+    {% for x, y in [(40,50),(70,30),(260,150),(30,160),(275,30)] %}
+      <g fill="{{ pal[2] }}"><circle cx="{{ x }}" cy="{{ y }}" r="7"/><circle cx="{{ x+8 }}" cy="{{ y+5 }}" r="6"/><circle cx="{{ x-6 }}" cy="{{ y+7 }}" r="6"/></g>
+    {% endfor %}
+    <path d="M0 205 Q30 190 60 205 T120 205 T180 205 T240 205 T300 205 V220 H0Z" fill="#9db4d6"/>
+  {% elif edition == "portugal" %}
+    {% for row in range(0, 5) %}{% for col in range(0, 7) %}
+      <g transform="translate({{ col*44 }},{{ row*44 }})">
+        <rect width="44" height="44" fill="{{ pal[1] }}" stroke="{{ pal[2] }}"/>
+        <path d="M22 4 L40 22 L22 40 L4 22Z" fill="none" stroke="{{ pal[0] }}" stroke-width="2"/>
+        <circle cx="22" cy="22" r="6" fill="{{ pal[0] }}"/>
+      </g>
+    {% endfor %}{% endfor %}
+  {% elif edition == "hidalgo" %}
+    <rect x="125" y="60" width="50" height="140" fill="#e9d9c0"/>
+    <path d="M118 60 L150 22 L182 60Z" fill="{{ pal[2] }}"/>
+    <circle cx="150" cy="88" r="16" fill="#fff" stroke="#3b2418" stroke-width="3"/>
+    <path d="M150 88 L150 77 M150 88 L158 92" stroke="#3b2418" stroke-width="2.5"/>
+    <rect x="0" y="200" width="300" height="20" fill="{{ pal[2] }}"/>
+  {% else %}
+    {% for x, y, r in [(40,40,20),(250,50,-30),(70,170,40),(240,170,10),(150,30,70)] %}
+      <g transform="translate({{ x }},{{ y }}) rotate({{ r }})"><ellipse rx="16" ry="11" fill="{{ pal[2] }}"/><path d="M-12 0 Q0 -5 12 0" stroke="{{ pal[0] }}" stroke-width="2" fill="none"/></g>
+    {% endfor %}
+  {% endif %}
+  <rect x="70" y="80" width="160" height="62" rx="10" fill="rgba(59,36,24,.88)"/>
+  <path d="M96 96a12 12 0 1 0 8 19 9.5 9.5 0 1 1-8-19z" fill="#e3c27e"/>
+  <text x="168" y="113" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="24" fill="#f6efe6">Meu Bem</text>
+  <text x="168" y="131" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" letter-spacing="2" fill="#e3c27e">HECHO EN MÉXICO</text>
+</svg>
+{% endmacro %}
+
+{% macro tarjeta(p) %}
+<article class="card">
+  <a href="{{ url_for('tienda.producto', slug=p.slug) }}" class="card-img">{{ caja(p.edition) }}</a>
+  <div class="card-body">
+    <span class="tag">{{ p.edition_label }}</span>
+    <h3><a href="{{ url_for('tienda.producto', slug=p.slug) }}">{{ p.name }}</a></h3>
+    <p class="muted">{{ p.tagline }}</p>
+    <div class="card-meta">
+      <span>{{ p.pieces }} pzs · {{ p.net_weight_g }} g</span>
+      {% if p.contains_alcohol %}<span class="pill pill-warn">Con licor</span>{% endif %}
+    </div>
+    <div class="card-foot">
+      <strong class="price">{{ p.price|money }}</strong>
+      {% if p.in_stock %}
+      <form action="{{ url_for('carrito.agregar', product_id=p.id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="cantidad" value="1">
+        <input type="hidden" name="volver" value="{{ request.path }}">
+        <button class="btn btn-primary btn-sm">Agregar</button>
+      </form>
+      {% else %}<span class="pill">Agotado</span>{% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}

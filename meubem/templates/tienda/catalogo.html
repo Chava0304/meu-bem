@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "partials/arte.html" import tarjeta with context %}
+{% block title %}Tienda · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Tienda</h1>
+  <div class="shop-layout">
+    <aside class="filters">
+      <form method="get">
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        <h4>Edición</h4>
+        <label><input type="radio" name="edicion" value="" {% if not edicion %}checked{% endif %} onchange="this.form.submit()"> Todas</label>
+        {% for key, label in editions.items() %}
+          <label><input type="radio" name="edicion" value="{{ key }}" {% if edicion == key %}checked{% endif %} onchange="this.form.submit()"> {{ label }}</label>
+        {% endfor %}
+        <h4>Sabor</h4>
+        <label><input type="radio" name="sabor" value="" {% if not sabor %}checked{% endif %} onchange="this.form.submit()"> Todos</label>
+        <label><input type="radio" name="sabor" value="Kahlúa" {% if sabor == 'Kahlúa' %}checked{% endif %} onchange="this.form.submit()"> Café con Kahlúa</label>
+        <label><input type="radio" name="sabor" value="Amaretto" {% if sabor == 'Amaretto' %}checked{% endif %} onchange="this.form.submit()"> Amaretto</label>
+        <h4>Ordenar</h4>
+        <select name="orden" onchange="this.form.submit()">
+          <option value="destacados" {% if orden == 'destacados' %}selected{% endif %}>Destacados</option>
+          <option value="precio_asc" {% if orden == 'precio_asc' %}selected{% endif %}>Precio: menor a mayor</option>
+          <option value="precio_desc" {% if orden == 'precio_desc' %}selected{% endif %}>Precio: mayor a menor</option>
+        </select>
+      </form>
+      {% if q or edicion or sabor %}<a class="clear" href="{{ url_for('tienda.catalogo') }}">Limpiar filtros</a>{% endif %}
+    </aside>
+    <div>
+      {% if q %}<p class="muted">Resultados para «{{ q }}»</p>{% endif %}
+      {% if productos %}
+        <div class="grid grid-3">{% for p in productos %}{{ tarjeta(p) }}{% endfor %}</div>
+      {% else %}
+        <div class="empty">No encontramos productos con esos filtros.</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

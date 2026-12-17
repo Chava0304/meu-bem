@@ -1,0 +1,27 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Solicitudes de mayoristas</h1>
+{% if solicitudes %}
+<table class="table">
+  <thead><tr><th>Fecha</th><th>Empresa</th><th>Contacto</th><th>País</th><th>Tipo / volumen</th><th>Mensaje</th><th></th></tr></thead>
+  <tbody>
+  {% for s in solicitudes %}
+    <tr class="{{ 'dim' if s.attended }}">
+      <td>{{ s.created_at|fecha }}</td>
+      <td><strong>{{ s.company }}</strong></td>
+      <td>{{ s.name }}<div class="muted small">{{ s.email }} · {{ s.phone }}</div></td>
+      <td>{{ s.country }}</td>
+      <td>{{ s.business_type }}<div class="muted small">{{ s.estimated_volume }}</div></td>
+      <td class="small">{{ s.message }}</td>
+      <td>
+        <form action="{{ url_for('admin.mayorista_atendida', inq_id=s.id) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm {{ 'btn-outline' if s.attended else 'btn-primary' }}">{{ 'Reabrir' if s.attended else 'Marcar atendida' }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">Aún no hay solicitudes.</p>{% endif %}
+{% endblock %}

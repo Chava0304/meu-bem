@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "partials/arte.html" import caja, tarjeta with context %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <p class="eyebrow">Chocolates rellenos · Hechos en México</p>
+      <h1>Un recuerdo que se disfruta <br>en cada bocado.</h1>
+      <p class="lead">Seis piezas de chocolate relleno de <strong>café con Kahlúa</strong> y <strong>Amaretto</strong>,
+        en cajas inspiradas en los destinos que amas. Elaborados con ingredientes seleccionados,
+        muchos de ellos con certificación Kosher.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ url_for('tienda.catalogo') }}">Comprar ahora</a>
+        <a class="btn btn-outline" href="{{ url_for('paginas.mayoristas') }}">Soy tienda o distribuidor</a>
+      </div>
+      <ul class="hero-points">
+        <li>🎁 Envoltura y mensaje de regalo</li>
+        <li>🌎 Envíos a 4 países</li>
+        <li>❄️ Empaque con protección térmica</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      {{ caja("brasil", "lg") }}
+      {{ caja("japon", "sm") }}
+      {{ caja("portugal", "sm") }}
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>Ediciones de viaje</h2>
+    <a href="{{ url_for('tienda.catalogo') }}">Ver toda la tienda →</a>
+  </div>
+  <div class="grid grid-4">
+    {% for p in destacados %}{{ tarjeta(p) }}{% endfor %}
+  </div>
+</section>
+
+<section class="band">
+  <div class="container grid grid-3 values">
+    <div><h3>Experiencias de sabor</h3><p>Combinaciones inspiradas en distintas culturas: café de especialidad con Kahlúa y el aroma dulce del Amaretto.</p></div>
+    <div><h3>Diseño que se recuerda</h3><p>Cada caja lleva ilustraciones del destino: el Pan de Azúcar, el Monte Fuji, los azulejos de Lisboa o el Reloj de Pachuca.</p></div>
+    <div><h3>Calidad en cada pieza</h3><p>Seleccionamos materias primas y proveedores con cuidado, y respetamos los tiempos de templado y reposo.</p></div>
+  </div>
+</section>
+
+<section class="container section grid grid-2 split">
+  <div>
+    <h2>¿Para quién es Meu Bem?</h2>
+    <p>Para quien viaja y quiere llevar un detalle auténtico de regreso a casa; para quien regala en
+      cumpleaños, aniversarios o eventos de empresa; y para quien disfruta un chocolate con su café.</p>
+    <ul class="checks">
+      <li>Postre o acompañamiento de café y té</li>
+      <li>Regalos y detalles para fechas especiales</li>
+      <li>Mesas de postres y eventos corporativos</li>
+      <li>Recuerdo gastronómico de viaje</li>
+    </ul>
+  </div>
+  <div class="cta-box">
+    <h3>¿Tienes una tienda duty free, cafetería u hotel?</h3>
+    <p>Ofrecemos precios de mayoreo, ediciones personalizadas por destino y acompañamiento en la importación.</p>
+    <a class="btn btn-primary" href="{{ url_for('paginas.mayoristas') }}">Solicitar catálogo mayorista</a>
+  </div>
+</section>
+{% endblock %}

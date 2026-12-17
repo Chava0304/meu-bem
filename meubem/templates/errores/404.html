@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section narrow center">
+  <h1>Esta página se derritió 🍫</h1>
+  <p>No encontramos lo que buscabas.</p>
+  <p class="muted small" title="🌙">Hasta Riatashi se perdió por aquí alguna vez.</p>
+  <a class="btn btn-primary" href="{{ url_for('tienda.inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

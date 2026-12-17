@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Panel · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section admin">
+  <nav class="admin-nav">
+    <a href="{{ url_for('admin.dashboard') }}" class="{{ 'active' if request.endpoint == 'admin.dashboard' }}">Resumen</a>
+    <a href="{{ url_for('admin.pedidos') }}" class="{{ 'active' if request.endpoint in ['admin.pedidos', 'admin.pedido'] }}">Pedidos</a>
+    <a href="{{ url_for('admin.productos') }}" class="{{ 'active' if request.endpoint in ['admin.productos', 'admin.producto'] }}">Productos e inventario</a>
+    <a href="{{ url_for('admin.mayoristas') }}" class="{{ 'active' if request.endpoint == 'admin.mayoristas' }}">Mayoristas</a>
+    <a href="{{ url_for('admin.cupones') }}" class="{{ 'active' if request.endpoint == 'admin.cupones' }}">Cupones</a>
+  </nav>
+  <div class="admin-body">{% block admin %}{% endblock %}</div>
+</section>
+{% endblock %}

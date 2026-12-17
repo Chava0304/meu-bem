@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "partials/arte.html" import caja, tarjeta with context %}
+{% block title %}{{ p.name }} · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <p class="breadcrumb"><a href="{{ url_for('tienda.catalogo') }}">Tienda</a> / <a href="{{ url_for('tienda.catalogo', edicion=p.edition) }}">{{ p.edition_label }}</a> / {{ p.name }}</p>
+  <div class="product">
+    <div class="product-art">{{ caja(p.edition, "xl") }}</div>
+    <div class="product-info">
+      <span class="tag">{{ p.edition_label }}</span>
+      <h1>{{ p.name }}</h1>
+      <p class="lead">{{ p.tagline }}</p>
+      <p class="price price-lg">{{ p.price|money }}</p>
+      {% if current_currency != 'MXN' %}<p class="muted small">Equivale a {{ p.price|mxn }} · tipo de cambio de referencia</p>{% endif %}
+      <p>{{ p.description }}</p>
+      <div class="pills">
+        <span class="pill">{{ p.pieces }} piezas · {{ p.net_weight_g }} g</span>
+        <span class="pill">Sabores: {{ p.flavors }}</span>
+        {% if p.kosher_ingredients %}<span class="pill pill-ok">Ingredientes con sello Kosher</span>{% endif %}
+        {% if p.contains_alcohol %}<span class="pill pill-warn">Contiene licor · +18</span>{% endif %}
+      </div>
+
+      {% if p.in_stock %}
+      <form class="buy" action="{{ url_for('carrito.agregar', product_id=p.id) }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Cantidad <input type="number" name="cantidad" value="1" min="1" max="{{ [p.stock, 50]|min }}"></label>
+        <button class="btn btn-primary">Agregar al carrito</button>
+        <button class="btn btn-outline" name="ir_al_carrito" value="1">Comprar ahora</button>
+      </form>
+      <p class="muted small">{% if p.stock <= 10 %}¡Últimas {{ p.stock }} cajas!{% else %}Disponible · {{ p.stock }} en existencia{% endif %}</p>
+      {% else %}
+      <p class="pill">Agotado temporalmente</p>
+      {% endif %}
+
+      <h3>Ficha técnica</h3>
+      <table class="spec">
+        <tr><th>Nombre comercial</th><td>{{ p.name }}</td></tr>
+        <tr><th>Marca</th><td>{{ p.brand }}</td></tr>
+        <tr><th>Tipo de producto</th><td>{{ p.product_type }}</td></tr>
+        <tr><th>Ingredientes</th><td>{{ p.ingredients }}</td></tr>
+        <tr><th>Alérgenos</th><td>{{ p.allergens }}</td></tr>
+        <tr><th>Peso unitario</th><td>{{ p.unit_weight_g }} g aprox.</td></tr>
+        <tr><th>Piezas por presentación</th><td>{{ p.pieces }}</td></tr>
+        <tr><th>Contenido neto</th><td>{{ p.net_weight_g }} g</td></tr>
+        <tr><th>Tipo de empaque</th><td>{{ p.package }}</td></tr>
+        <tr><th>Vida útil</th><td>{{ p.shelf_life }}</td></tr>
+        <tr><th>Conservación</th><td>{{ p.storage }}</td></tr>
+        <tr><th>Temperatura de almacenamiento</th><td>{{ p.storage_temp }}</td></tr>
+        <tr><th>País de origen</th><td>{{ p.origin }}</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>También te puede gustar</h2>
+  <div class="grid grid-3">{% for r in relacionados %}{{ tarjeta(r) }}{% endfor %}</div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pedido {{ o.folio }} · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  {% if not desde_cuenta %}
+  <div class="success-box">
+    <h1>¡Gracias por tu compra, {{ o.customer_name.split(' ')[0] }}! 🌙</h1>
+    <p>Tu pedido quedó registrado con el folio <strong>{{ o.folio }}</strong>. Guárdalo para rastrearlo.</p>
+  </div>
+  {% else %}
+  <h1>Pedido {{ o.folio }}</h1>
+  {% endif %}
+  {% include "partials/detalle_pedido.html" %}
+  {% if o.payment_method == 'transferencia' and o.status == 'Pendiente de pago' %}
+  <div class="note">Para completar tu pago por transferencia, usa tu folio <strong>{{ o.folio }}</strong> como referencia.
+    Te enviaremos los datos bancarios a {{ o.email }}.</div>
+  {% endif %}
+  <p><a class="btn btn-outline" href="{{ url_for('tienda.catalogo') }}">Seguir comprando</a></p>
+</section>
+{% endblock %}

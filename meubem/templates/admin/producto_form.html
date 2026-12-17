@@ -1,0 +1,32 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<p class="breadcrumb"><a href="{{ url_for('admin.productos') }}">Productos</a> / {{ p.name or 'Nuevo producto' }}</p>
+<form method="post" class="panel-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="row">
+    <label>Nombre*<input name="name" value="{{ p.name or '' }}" required></label>
+    <label>Slug (URL)*<input name="slug" value="{{ p.slug or '' }}" required></label>
+    <label>Edición
+      <select name="edition">{% for k, v in editions.items() %}<option value="{{ k }}" {% if p.edition == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+    </label>
+    <label>Precio (MXN)*<input type="number" step="0.01" min="0" name="price" value="{{ p.price or '' }}" required></label>
+    <label>Existencias*<input type="number" min="0" name="stock" value="{{ p.stock if p.stock is not none else 0 }}" required></label>
+    <label>Sabores<input name="flavors" value="{{ p.flavors or '' }}"></label>
+    <label>Piezas<input type="number" min="1" name="pieces" value="{{ p.pieces or 6 }}"></label>
+    <label>Contenido neto (g)<input type="number" min="1" name="net_weight_g" value="{{ p.net_weight_g or 60 }}"></label>
+    <label>Vida útil<input name="shelf_life" value="{{ p.shelf_life or '' }}"></label>
+  </div>
+  <label>Frase corta<input name="tagline" value="{{ p.tagline or '' }}"></label>
+  <label>Descripción<textarea name="description" rows="3">{{ p.description or '' }}</textarea></label>
+  <label>Ingredientes<textarea name="ingredients" rows="3">{{ p.ingredients or '' }}</textarea></label>
+  <label>Alérgenos<input name="allergens" value="{{ p.allergens or '' }}"></label>
+  <label>Conservación<input name="storage" value="{{ p.storage or '' }}"></label>
+  <div class="checks-row">
+    <label class="check"><input type="checkbox" name="contains_alcohol" value="1" {% if p.contains_alcohol or p.id is none %}checked{% endif %}> Contiene licor</label>
+    <label class="check"><input type="checkbox" name="kosher_ingredients" value="1" {% if p.kosher_ingredients or p.id is none %}checked{% endif %}> Ingredientes Kosher</label>
+    <label class="check"><input type="checkbox" name="featured" value="1" {% if p.featured %}checked{% endif %}> Destacado en inicio</label>
+    <label class="check"><input type="checkbox" name="active" value="1" {% if p.active or p.id is none %}checked{% endif %}> Visible en tienda</label>
+  </div>
+  <button class="btn btn-primary">Guardar producto</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Resumen del negocio</h1>
+<div class="stats">
+  <div class="stat"><span>Ventas (sin cancelados)</span><strong>{{ ventas|mxn }}</strong></div>
+  <div class="stat"><span>Pedidos</span><strong>{{ num_pedidos }}</strong></div>
+  <div class="stat"><span>Ticket promedio</span><strong>{{ ticket|mxn }}</strong></div>
+  <div class="stat"><span>Solicitudes mayoristas pendientes</span><strong>{{ mayoristas_pend }}</strong></div>
+</div>
+
+<div class="grid grid-3">
+  <div class="panel">
+    <h3>Pedidos por estado</h3>
+    <ul class="mini-list">{% for st in order_statuses %}<li><a href="{{ url_for('admin.pedidos', estado=st) }}">{{ st }}</a><span>{{ por_estado.get(st, 0) }}</span></li>{% endfor %}</ul>
+  </div>
+  <div class="panel">
+    <h3>Más vendidos (unidades)</h3>
+    {% if top %}<ul class="mini-list">{% for name, u in top %}<li><span>{{ name }}</span><span>{{ u }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Aún no hay ventas.</p>{% endif %}
+  </div>
+  <div class="panel">
+    <h3>Existencias bajas</h3>
+    {% if stock_bajo %}<ul class="mini-list">{% for p in stock_bajo %}<li><a href="{{ url_for('admin.producto', product_id=p.id) }}">{{ p.name }}</a><span class="pill pill-warn">{{ p.stock }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Todo el inventario está en buen nivel.</p>{% endif %}
+  </div>
+</div>
+
+<h2>Pedidos recientes</h2>
+{% include "admin/_tabla_pedidos.html" with context %}
+{% endblock %}

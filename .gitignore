@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+instance/
+.env
+
+# No subir: contiene .env con claves
+meubem_web.zip
+.claude/
+*.db
+

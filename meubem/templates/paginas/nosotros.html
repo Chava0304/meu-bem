@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Nosotros · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section narrow">
+  <p class="eyebrow">Nuestra historia</p>
+  <h1>Meu Bem: “mi bien, mi querido”</h1>
+  <p class="lead">Somos una chocolatería mexicana de Tolcayuca, Hidalgo, con dos años de experiencia
+    elaborando chocolates a mano. Elegimos un nombre en portugués porque transmite afecto, cercanía y la
+    sensación de recibir un regalo especial.</p>
+
+  <div class="grid grid-2 mv">
+    <div class="cta-box"><h3>Misión</h3><p>Elaborar y ofrecer chocolates con ingredientes de calidad, creatividad y dedicación, creando sabores y presentaciones que brinden a nuestros clientes una experiencia especial y los motiven a volver a elegir Meu Bem.</p></div>
+    <div class="cta-box"><h3>Visión</h3><p>Ser una marca de chocolatería reconocida a nivel nacional e internacional por la calidad, creatividad y presentación de sus productos, expandiendo su presencia hacia nuevos mercados.</p></div>
+  </div>
+
+  <h2>Nuestros valores</h2>
+  <div class="grid grid-3 values-list">
+    <div><strong>Calidad</strong><p>Ingredientes seleccionados y cuidado en cada etapa.</p></div>
+    <div><strong>Creatividad</strong><p>Sabores y productos diferentes a los convencionales.</p></div>
+    <div><strong>Innovación</strong><p>Buscamos nuevas ideas y propuestas constantemente.</p></div>
+    <div><strong>Responsabilidad</strong><p>Cumplimos con clientes y proveedores.</p></div>
+    <div><strong>Autenticidad</strong><p>Conservamos nuestra identidad mientras crecemos.</p></div>
+    <div><strong>Pasión</strong><p>Cada pieza se hace con gusto por la chocolatería.</p></div>
+  </div>
+
+  <h2>Nuestro equipo</h2>
+  <table class="table">
+    <tr><th>Producción y Control de Calidad</th><td>Gerardo Daniel Cerón Flores</td></tr>
+    <tr><th>Administración y Contabilidad</th><td>Swevelyn Atziry García Ruiz</td></tr>
+    <tr><th>Contabilidad y Costos</th><td>Nadia Linet Montaño García</td></tr>
+    <tr><th>Finanzas y Pagos</th><td>Noé Alberto Mejía Ortega</td></tr>
+    <tr><th>Ventas y Atención a Clientes</th><td>Sarah Ariadna Baltierra Domínguez</td></tr>
+    <tr><th>Operaciones de Comercio Exterior</th><td>Jeannette Ángeles</td></tr>
+  </table>
+
+  <h2>Visítanos</h2>
+  <p>Emiliano Carranza #4, Col. Independencia, Tolcayuca, Hidalgo, México. También puedes
+    <a href="{{ url_for('tienda.catalogo') }}">comprar en línea</a> y recoger tu pedido en tienda.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Mis pedidos · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section">
+  <h1>Mis pedidos</h1>
+  {% if pedidos %}
+  <table class="table">
+    <thead><tr><th>Folio</th><th>Fecha</th><th>Entrega</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    {% for o in pedidos %}
+      <tr>
+        <td><strong>{{ o.folio }}</strong></td><td>{{ o.created_at|fecha }}</td><td>{{ o.country }}</td>
+        <td>{{ o.total|money(o.currency, o.exchange_rate) }}</td>
+        <td><span class="status status-{{ order_statuses.index(o.status) }}">{{ o.status }}</span></td>
+        <td><a href="{{ url_for('cuenta.pedido', folio=o.folio) }}">Ver detalle</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">Aún no tienes pedidos. <a href="{{ url_for('tienda.catalogo') }}">Descubre nuestras cajas →</a></div>
+  {% endif %}
+</section>
+{% endblock %}

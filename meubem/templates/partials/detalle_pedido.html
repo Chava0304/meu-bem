@@ -1,0 +1,31 @@
+{# Detalle de pedido reutilizable. Muestra los montos en la moneda que eligió el cliente. #}
+<div class="order-card">
+  <div class="order-head">
+    <div><span class="muted small">Folio</span><strong>{{ o.folio }}</strong></div>
+    <div><span class="muted small">Fecha</span>{{ o.created_at|fecha }}</div>
+    <div><span class="muted small">Estado</span><span class="status status-{{ order_statuses.index(o.status) }}">{{ o.status }}</span></div>
+    <div><span class="muted small">Entrega</span>{{ shipping_zones[o.shipping_zone].label if o.shipping_zone in shipping_zones else o.shipping_zone }}</div>
+  </div>
+  <ol class="timeline">
+    {% for st in order_statuses[:-1] %}
+      <li class="{% if o.status != 'Cancelado' and order_statuses.index(st) <= order_statuses.index(o.status) %}done{% endif %}">{{ st }}</li>
+    {% endfor %}
+  </ol>
+  {% if o.status == 'Cancelado' %}<p class="flash flash-error">Este pedido fue cancelado.</p>{% endif %}
+  <table class="cart-table">
+    <thead><tr><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      {% for it in o.items %}
+      <tr><td>{{ it.product_name }}</td><td>{{ it.unit_price|money(o.currency, o.exchange_rate) }}</td><td>{{ it.quantity }}</td><td>{{ it.subtotal|money(o.currency, o.exchange_rate) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <dl class="totals">
+    <dt>Subtotal</dt><dd>{{ o.subtotal|money(o.currency, o.exchange_rate) }}</dd>
+    {% if o.discount %}<dt>Descuento ({{ o.coupon_code }})</dt><dd>−{{ o.discount|money(o.currency, o.exchange_rate) }}</dd>{% endif %}
+    <dt>Envío</dt><dd>{{ o.shipping_cost|money(o.currency, o.exchange_rate) }}</dd>
+    {% if o.gift_wrap %}<dt>Envoltura de regalo</dt><dd>{{ o.gift_wrap_cost|money(o.currency, o.exchange_rate) }}</dd>{% endif %}
+    <dt class="total">Total</dt><dd class="total">{{ o.total|money(o.currency, o.exchange_rate) }}</dd>
+  </dl>
+  {% if o.gift_message %}<p class="note">🎁 Mensaje de regalo: “{{ o.gift_message }}”</p>{% endif %}
+</div>

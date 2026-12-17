@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Cupones de descuento</h1>
+<form method="post" class="inline-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="code" placeholder="CÓDIGO" required>
+  <input type="number" name="percent" min="1" max="90" placeholder="%" required>
+  <input name="description" placeholder="Descripción (opcional)">
+  <button class="btn btn-primary">Crear cupón</button>
+</form>
+<table class="table">
+  <thead><tr><th>Código</th><th>Descuento</th><th>Descripción</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for c in cupones %}
+    <tr>
+      <td><strong>{{ c.code }}</strong></td><td>{{ c.percent }}%</td><td>{{ c.description }}</td>
+      <td>{% if c.active %}<span class="pill pill-ok">Activo</span>{% else %}<span class="pill">Inactivo</span>{% endif %}</td>
+      <td>
+        <form action="{{ url_for('admin.cupon_toggle', cid=c.id) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline btn-sm">{{ 'Desactivar' if c.active else 'Activar' }}</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

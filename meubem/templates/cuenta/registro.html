@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta · Meu Bem{% endblock %}
+{% block content %}
+<section class="container section auth">
+  <form method="post" class="auth-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h1>Crear cuenta</h1>
+    <label>Nombre<input name="nombre" value="{{ form.get('nombre', '') }}" required></label>
+    <label>Correo electrónico<input type="email" name="email" value="{{ form.get('email', '') }}" required></label>
+    <label>Teléfono (opcional)<input name="telefono" value="{{ form.get('telefono', '') }}"></label>
+    <label>Contraseña (mín. 8 caracteres)<input type="password" name="password" minlength="8" required></label>
+    <label>Repite la contraseña<input type="password" name="password2" minlength="8" required></label>
+    <button class="btn btn-primary btn-block">Crear cuenta</button>
+    <p class="muted small center">¿Ya tienes cuenta? <a href="{{ url_for('cuenta.login') }}">Inicia sesión</a></p>
+  </form>
+</section>
+{% endblock %}

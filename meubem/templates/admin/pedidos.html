@@ -1,0 +1,9 @@
+{% extends "admin/base_admin.html" %}
+{% block admin %}
+<h1>Pedidos</h1>
+<div class="chips">
+  <a class="chip {{ 'active' if not estado }}" href="{{ url_for('admin.pedidos') }}">Todos</a>
+  {% for st in order_statuses %}<a class="chip {{ 'active' if estado == st }}" href="{{ url_for('admin.pedidos', estado=st) }}">{{ st }}</a>{% endfor %}
+</div>
+{% include "admin/_tabla_pedidos.html" with context %}
+{% endblock %}
